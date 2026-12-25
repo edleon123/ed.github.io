@@ -5,6 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edgardo De Leon – Comp Chem Blog</title>
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Overrides the 300px cap in css/style.css: fill the text column,
+           and crop the empty space above and below the structure. */
+        .intro .intro-image {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            aspect-ratio: 3 / 2;
+            object-fit: cover;
+            object-position: center;
+        }
+    </style>
 </head>
 <body>
     <header>
@@ -25,11 +37,13 @@
         <section class="intro">
             <h2>Welcome!</h2>
             <p>
-                I'm a student using computational chemistry to study biological systems. 
+                I'm a student using computational chemistry to study biological systems.
                 This blog shares notes, methods, and research updates.
+            </p>
 
-        <img src="images/vmdscene.png" alt="Methylparaben de-attaching from androgen receptor LBD-BF3 site" class="intro-image">
-        
+            <img src="images/vmdscene.png" alt="Methylparaben de-attaching from androgen receptor LBD-BF3 site" class="intro-image">
+        </section>
+
         <section class="posts">
             <h2>Recent Posts</h2>
             <ul class="post-list">
@@ -51,10 +65,10 @@
 
 <footer>
     <div class="container">
-        <p>&copy; 2026 Edgardo De Leon · 
-            <a href="https://www.linkedin.com/in/edgardo-de-leon-06b627327/">LinkedIn</a> · 
-            <a href="https://github.com/edleon123">GitHub</a> · 
-            <a href="https://bsky.app/profile/edlalio.bsky.social">Bluesky</a> · 
+        <p>&copy; 2026 Edgardo De Leon ·
+            <a href="https://www.linkedin.com/in/edgardo-de-leon-06b627327/">LinkedIn</a> ·
+            <a href="https://github.com/edleon123">GitHub</a> ·
+            <a href="https://bsky.app/profile/edlalio.bsky.social">Bluesky</a> ·
             <a href="https://scholar.google.com/citations?user=a40YVzQAAAAJ&hl=en">Google Scholar</a>
         </p>
     </div>
