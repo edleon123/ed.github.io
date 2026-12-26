@@ -1,5 +1,41 @@
 /* =============================================
-   1. Reset & Base
+   1. Font and colors
+   Change a color here and it changes everywhere.
+   ============================================= */
+@font-face {
+    font-family: 'Archivo';
+    src: url('../fonts/archivo.woff2') format('woff2');
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Archivo';
+    src: url('../fonts/archivo-italic.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+:root {
+    --band: #eef5fc;        /* top band */
+    --title: #0d4f94;       /* your name and page titles */
+    --on-band: #17324d;     /* text on the band */
+    --accent: #3b9be0;      /* underline on the current page */
+    --paper: #ffffff;       /* page background */
+    --heading: #0d4f94;     /* section headings */
+    --ink: #17324d;         /* main text */
+    --soft: #526c84;        /* dates and small text */
+    --link: #0f62b3;        /* links */
+    --line: #d8e5f0;        /* thin dividers */
+    --code: #eef5fc;        /* code background */
+    --foot: #0d4f94;        /* footer */
+    --on-foot: #e6f1fb;     /* footer text */
+}
+
+/* =============================================
+   2. Base
    ============================================= */
 *, *::before, *::after {
     box-sizing: border-box;
@@ -8,355 +44,319 @@
 }
 
 body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-family: 'Archivo', system-ui, sans-serif;
+    font-size: 1.0625rem;
     line-height: 1.6;
-    color: #333;
-    background: #fafafa;
+    color: var(--ink);
+    background: var(--paper);
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    overflow-wrap: break-word;
 }
 
-/* =============================================
-   2. Layout
-   ============================================= */
 .container {
-    max-width: 800px;
+    width: 100%;
+    max-width: 1160px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 clamp(1.25rem, 4vw, 2.5rem);
 }
 
 main {
     flex: 1;
-    margin-bottom: 3rem;
 }
 
-/* =============================================
-   3. Header
-   ============================================= */
-header {
-    background: #1a365d;
-    color: #fff;
-    padding: 2rem 0 1rem;
-    margin-bottom: 2rem;
-    min-width: 100vw;    /* full width even when zoomed out */
+main h2 {
+    color: var(--heading);
 }
 
 header h1 {
-    font-size: 2.2rem;
-    margin-bottom: 0.3rem;
+    color: var(--title);
 }
 
-header .subtitle {
-    font-weight: 300;
-    font-size: 1.1rem;
-    color: #cbd5e0;
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--link);
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+h1, h2 {
+    font-stretch: 80%;
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -0.005em;
+    word-spacing: 0.06em;
+    text-wrap: balance;
+}
+
+h2 {
+    font-size: 1.75rem;
+}
+
+sub {
+    font-size: 0.7em;
+    line-height: 0;
 }
 
 /* =============================================
-   4. Navigation
+   3. Top bar and navigation
    ============================================= */
-nav {
-    margin-top: 1.2rem;
+header {
+    background: var(--band);
+    color: var(--on-band);
+}
+
+.site-bar {
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-top: 1.5rem;
+}
+
+.site-name {
+    font-weight: 650;
+    color: inherit;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
 }
 
 nav a {
-    color: #bee3f8;
+    color: inherit;
     text-decoration: none;
-    font-weight: 500;
-    padding-bottom: 0.2rem;
-    border-bottom: 2px solid transparent;
+    padding: 0.35rem 0;
+    border-bottom: 3px solid transparent;
 }
 
-nav a:hover,
+nav a:hover {
+    border-bottom-color: currentColor;
+}
+
 nav a.active {
-    border-bottom-color: #63b3ed;
-    color: #fff;
+    border-bottom-color: var(--accent);
+}
+
+/* Title band on the inner pages */
+.page-title {
+    padding-top: clamp(2.5rem, 7vw, 5rem);
+    padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.page-title h1 {
+    font-size: clamp(2.25rem, 6vw, 4rem);
+    max-width: 20ch;
+}
+
+.page-meta {
+    margin-top: 0.75rem;
 }
 
 /* =============================================
-   5. General Typography & Headings
+   4. Home page
    ============================================= */
-h2 {
-    margin: 1.5rem 0 0.8rem;
-    color: #1a365d;
-}
-
-/* =============================================
-   6. Home Page
-   ============================================= */
-.intro p {
-    font-size: 1.1rem;
-    margin-bottom: 1rem;
-}
-
-/* Post list */
-.post-list {
-    list-style: none;
-    padding: 0;
-}
-
-.post-list li {
-    border-bottom: 1px solid #e2e8f0;
-    padding: 0.8rem 0;
-}
-
-.post-date {
-    font-size: 0.85rem;
-    color: #718096;
-    display: block;
-    margin-bottom: 0.2rem;
-}
-
-.post-list a {
-    font-size: 1.15rem;
-    font-weight: 600;
-    text-decoration: none;
-    color: #2b6cb0;
-}
-
-.post-list a:hover {
-    text-decoration: underline;
-}
-
-.post-excerpt {
-    margin-top: 0.3rem;
-    color: #4a5568;
-}
-
-/* Intro image */
-.intro-image {
-    display: block;
-    max-width: 300px;
-    width: 100%;
-    height: auto;
-    margin: 1.5rem auto 0 auto;
-    border-radius: 8px;
-}
-
-/* =============================================
-   7. About Page
-   ============================================= */
-.about-content {
-    display: flex;
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
     gap: 2rem;
-    flex-wrap: wrap;
-    margin-top: 1rem;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
 }
 
-.profile-pic {
-    border-radius: 8px;
-    width: 250px;          /* increased size */
-    height: 250px;
-    object-fit: cover;
-    max-width: 100%;
-    display: block;
+.hero h1 {
+    font-size: clamp(2.25rem, 4.2vw, 3.125rem);
 }
 
-.about-content div {
-    flex: 1;
-    min-width: 250px;
-}
-
-.about-content p {
-    margin-bottom: 1.5rem;   /* more space between paragraphs */
-}
-
-.about-content h3 {
-    margin-top: 2rem;        /* space before Contact */
-    margin-bottom: 0.5rem;
-}
-
-.about-content ul {
-    list-style: none;
-    padding: 0;
-}
-
-.about-content li {
-    margin-bottom: 0.3rem;
-}
-
-/* =============================================
-   8. Blog Post
-   ============================================= */
-.blog-post h1 {
-    font-size: 2rem;
-    margin-bottom: 0.5rem;
-    color: #1a365d;
-}
-
-.post-meta {
-    color: #718096;
-    margin-bottom: 1.5rem;
-    font-size: 0.95rem;
-}
-
-.blog-post h2 {
-    border-bottom: 1px solid #e2e8f0;
-    padding-bottom: 0.3rem;
-    margin-top: 2rem;
-}
-
-.blog-post p {
-    margin-bottom: 1rem;
-}
-
-/* Code blocks */
-pre {
-    background: #edf2f7;
-    padding: 1rem;
-    border-radius: 6px;
-    margin: 1.5rem 0;
-    max-width: 100%;
-    overflow-x: auto;
-    white-space: pre-wrap;
-    word-break: break-all;
-    -webkit-overflow-scrolling: touch;
-}
-
-code {
-    font-family: 'Fira Code', 'Consolas', monospace;
-    font-size: 0.9rem;
-    white-space: pre-wrap;
-    word-break: break-all;
-}
-
-/* =============================================
-   9. Publications Page
-   ============================================= */
-.publication-list {
-    padding-left: 1.5rem;
-}
-
-.publication-list li {
-    margin-bottom: 1.8rem;
-}
-
-.publication-list a {
+.role {
+    font-size: 1.25rem;
     font-weight: 600;
-    font-size: 1.1rem;
+    line-height: 1.3;
+    margin: 0.6rem 0 1.1rem;
+}
+
+.hero-text p:last-child {
+    max-width: 25rem;
+}
+
+/* The whole figure, water box included, stays inside the blue band. */
+.hero-figure figcaption {
+    font-size: 0.9375rem;
+    margin-top: 0.5rem;
+    text-align: center;
+}
+
+/* =============================================
+   5. Lists of posts and publications
+   ============================================= */
+main > section,
+main > .entries,
+main > .prose,
+main > .about {
+    padding-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+main > :last-child {
+    padding-bottom: clamp(3.5rem, 8vw, 6rem);
+}
+
+.entries {
+    list-style: none;
+}
+
+.entries li {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 44rem);
+    gap: 0.25rem 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+main .entries li:last-child {
+    border-bottom: 0;
+}
+
+.entry-date {
+    color: var(--soft);
+    line-height: 1.75;
+}
+
+.entry-title {
+    display: inline-block;
+    font-size: 1.3125rem;
+    font-weight: 650;
+    line-height: 1.3;
     text-decoration: none;
-    color: #2b6cb0;
+    margin-bottom: 0.4rem;
 }
 
-.publication-list a:hover {
+.entry-title:hover {
     text-decoration: underline;
-}
-
-.authors {
-    color: #4a5568;
+    text-decoration-thickness: 2px;
 }
 
 .journal {
-    color: #718096;
-    font-size: 0.95rem;
+    color: var(--soft);
+}
+
+.more {
+    padding-left: 11rem;    /* lines up with the titles */
 }
 
 /* =============================================
-   10. Under Construction Page
+   6. Reading pages: About and blog posts
    ============================================= */
-.under-construction {
-    text-align: center;
-    padding: 4rem 1rem;
-    color: #4a5568;
+.prose {
+    max-width: 42rem;
 }
 
-.under-construction .icon {
-    font-size: 3rem;
-    margin-bottom: 1rem;
+.prose p {
+    margin-bottom: 1.25rem;
 }
 
-.under-construction h2 {
-    color: #1a365d;
-    margin-bottom: 0.5rem;
+.prose h2 {
+    margin: 2.5rem 0 0.75rem;
 }
 
-.under-construction p {
-    font-size: 1.1rem;
-    margin-bottom: 1.5rem;
-    color: #718096;
+.prose > h2:first-child {
+    margin-top: 0;
 }
 
-.under-construction .back-link {
-    display: inline-block;
-    margin-top: 1rem;
-    color: #2b6cb0;
-    text-decoration: none;
-    font-weight: 600;
+.about {
+    display: grid;
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 5vw, 4rem);
+    align-items: start;
 }
 
-.under-construction .back-link:hover {
-    text-decoration: underline;
+/* Code blocks scroll sideways instead of breaking commands */
+.prose pre,
+.prose pre[class*="language-"] {
+    background: #eaf1f5;
+    border-left: 4px solid var(--link);
+    padding: 1.1rem 1.25rem;
+    margin: 1.75rem 0;
+    overflow-x: auto;
+}
+
+.prose code,
+.prose code[class*="language-"] {
+    font-family: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace;
+    font-size: 0.9375rem;
+    color: var(--ink);
+    text-shadow: none;
 }
 
 /* =============================================
-   11. Footer
+   7. Footer
    ============================================= */
 footer {
-    background: #1a365d;
-    color: #cbd5e0;
-    text-align: center;
-    padding: 1.5rem 0;
-    margin-top: auto;
-    min-width: 100vw;    /* full width even when zoomed out */
+    background: var(--foot);
+    color: var(--on-foot);
+    padding: 1.75rem 0;
+}
+
+footer .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+}
+
+.footer-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
 }
 
 footer a {
-    color: #bee3f8;
-    text-decoration: none;
-}
-
-footer a:hover {
-    text-decoration: underline;
+    color: inherit;
 }
 
 /* =============================================
-   12. Responsive Tweaks (Mobile)
+   8. Phones and small tablets
    ============================================= */
-@media (max-width: 600px) {
-    /* General container */
-    .container {
-        max-width: 100%;
-        padding: 0 15px;
-        overflow-wrap: break-word;
+@media (max-width: 760px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 2.5rem;
     }
 
-    /* Header */
-    header h1 {
-        font-size: 1.6rem;
-    }
-    header .subtitle {
-        font-size: 0.9rem;
+    .entries li {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    /* Navigation */
-    nav {
-        flex-wrap: wrap;
-        gap: 0.8rem;
+    .more {
+        padding-left: 0;
     }
 
-    /* About page */
-    .about-content {
-        flex-direction: column;
+    .about {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    /* Blog post typography */
-    .blog-post h1 {
-        font-size: 1.5rem;
-    }
-    .blog-post h2 {
-        font-size: 1.2rem;
-    }
-    .blog-post p,
-    .blog-post li {
-        font-size: 1rem;
-    }
-
-    /* Prevent overflow on any element */
-    img, pre, code, table {
-        max-width: 100%;
-        height: auto;
+    .about img {
+        max-width: 20rem;
+        width: 100%;
     }
 }
