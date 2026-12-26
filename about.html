@@ -6,55 +6,55 @@
     <title>About – Edgardo De Leon</title>
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="apple-touch-icon" href="images/favicon.png">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
     <header>
-        <div class="container">
-            <h1>Edgardo De Leon</h1>
-            <p class="subtitle">PhD Student · Computational Chemistry</p>
-            <nav>
+        <div class="container site-bar">
+            <a class="site-name" href="index.html">Edgardo De Leon</a>
+            <nav aria-label="Main">
                 <a href="index.html">Home</a>
-                <a href="about.html" class="active">About</a>
-                <a href="post.html">Post</a>
+                <a href="about.html" class="active" aria-current="page">About</a>
+                <a href="post.html">Posts</a>
                 <a href="publications.html">Publications</a>
             </nav>
+        </div>
+        <div class="container page-title">
+            <h1>About me</h1>
         </div>
     </header>
 
     <main class="container">
-        <h2>About Me</h2>
-        <div class="about-content">
-            <img src="images/att.kcNNbsOKsVhgR3juhkhNpyTGiiTE4XbVQINE0S8aty0.jpeg" alt="Edgardo De Leon" class="profile-pic">
-            <div>
+        <div class="about">
+            <img src="images/profile.jpg" width="840" height="1120" alt="Edgardo De Leon standing next to a giant wooden chess piece">
+            <div class="prose">
                 <p>
-    I’m a graduate student in 
-    <a href="https://sites.google.com/view/premila-research-group/home?authuser=0" target="_blank" rel="noopener noreferrer">Premila's Research Group</a> 
-    at Saint Louis University, where I apply computational chemistry to understand biological systems.  
-    My current research focuses on building all-atom models of crowded cellular environments. Most molecular dynamics simulations are performed in dilute solution,
-    yet real cytoplasm is packed with macromolecules that influence protein dynamics. By developing and validating these models, I aim to produce simulations that better reflect cellular conditions.
+                    I’m a graduate student in
+                    <a href="https://sites.google.com/view/premila-research-group/home?authuser=0" target="_blank" rel="noopener noreferrer">Premila's Research Group</a>
+                    at Saint Louis University, where I apply computational chemistry to understand biological systems.
+                    My current research focuses on building all-atom models of crowded cellular environments. Most molecular dynamics simulations are performed in dilute solution,
+                    yet real cytoplasm is packed with macromolecules that influence protein dynamics. By developing and validating these models, I aim to produce simulations that better reflect cellular conditions.
                 </p>
                 <p>
-                    I work with a different methods, including molecular dynamics simulations (NAMD, AMBER), 
-                    enhanced sampling (RAMD, SMD), QM/MM approaches, and force field development. 
-                    This is done with the goal of studying glycolytic enzymes and explore drug–target complexes.
+                    I work with different methods, including molecular dynamics simulations (NAMD, AMBER),
+                    enhanced sampling (RAMD, SMD), QM/MM approaches, and force field development.
+                    This is done with the goal of studying glycolytic enzymes and exploring drug–target complexes.
                 </p>
-                <h3>Contact</h3>
-                <ul>
-                    <li>Email: edgardo.deleon@slu.edu</li>
-                </ul>
+                <h2>Contact</h2>
+                <p>Email: <a href="mailto:edgardo.deleon@slu.edu">edgardo.deleon@slu.edu</a></p>
             </div>
         </div>
     </main>
 
     <footer>
         <div class="container">
-            <p>&copy; 2026 Edgardo De Leon · 
-                <a href="https://www.linkedin.com/in/edgardo-de-leon-06b627327/">LinkedIn</a> · 
-                <a href="https://github.com/edleon123">GitHub</a> · 
-                <a href="https://bsky.app/profile/edlalio.bsky.social">Bluesky</a> · 
-                <a href="https://scholar.google.com/citations?user=a40YVzQAAAAJ&hl=en">Google Scholar</a>
-            </p>
+            <p>&copy; 2026 Edgardo De Leon</p>
+            <ul class="footer-links">
+                <li><a href="https://www.linkedin.com/in/edgardo-de-leon-06b627327/">LinkedIn</a></li>
+                <li><a href="https://github.com/edleon123">GitHub</a></li>
+                <li><a href="https://bsky.app/profile/edlalio.bsky.social">Bluesky</a></li>
+                <li><a href="https://scholar.google.com/citations?user=a40YVzQAAAAJ&amp;hl=en">Google Scholar</a></li>
+            </ul>
         </div>
     </footer>
 </body>
