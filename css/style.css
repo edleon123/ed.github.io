@@ -1,23 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap');
+
 /* =============================================
    1. Font and colors
    Change a color here and it changes everywhere.
    ============================================= */
-@font-face {
-    font-family: 'Archivo';
-    src: url('../fonts/archivo.woff2') format('woff2');
-    font-weight: 100 900;
-    font-stretch: 62% 125%;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Archivo';
-    src: url('../fonts/archivo-italic.woff2') format('woff2');
-    font-weight: 100 900;
-    font-style: italic;
-    font-display: swap;
-}
-
 :root {
     --band: #eef5fc;        /* top band */
     --title: #0d4f94;       /* your name and page titles */
@@ -74,7 +60,8 @@ header h1 {
     color: var(--title);
 }
 
-img {
+img,
+video {
     display: block;
     max-width: 100%;
     height: auto;
@@ -108,7 +95,7 @@ h2 {
     font-size: 1.75rem;
 }
 
-sub {
+sub, sup {
     font-size: 0.7em;
     line-height: 0;
 }
@@ -226,7 +213,7 @@ main > :last-child {
 
 .entries li {
     display: grid;
-    grid-template-columns: 9rem minmax(0, 44rem);
+    grid-template-columns: 10rem minmax(0, 44rem);
     gap: 0.25rem 2rem;
     padding: 1.5rem 0;
     border-bottom: 1px solid var(--line);
@@ -260,7 +247,7 @@ main .entries li:last-child {
 }
 
 .more {
-    padding-left: 11rem;    /* lines up with the titles */
+    padding-left: 12rem;    /* lines up with the titles */
 }
 
 /* =============================================
@@ -278,6 +265,21 @@ main .entries li:last-child {
     margin: 2.5rem 0 0.75rem;
 }
 
+/* Blog posts: title and text share one centered column */
+body:has(article.prose) .page-title,
+body:has(article.prose) main {
+    max-width: calc(44rem + 2 * clamp(1.25rem, 4vw, 2.5rem));
+}
+
+article.prose {
+    max-width: none;
+}
+
+body:has(article.prose) .page-title h1 {
+    font-size: clamp(2.25rem, 5vw, 3.25rem);
+    max-width: none;
+}
+
 .prose > h2:first-child {
     margin-top: 0;
 }
@@ -287,6 +289,97 @@ main .entries li:last-child {
     grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
     gap: 2rem clamp(2rem, 5vw, 4rem);
     align-items: start;
+}
+
+h3 {
+    font-size: 1.25rem;
+    font-weight: 650;
+    line-height: 1.25;
+    margin: 2rem 0 0.5rem;
+    color: var(--heading);
+}
+
+.prose ul,
+.prose ol {
+    margin: 0 0 1.25rem 1.25rem;
+}
+
+.prose li {
+    margin-bottom: 0.6rem;
+}
+
+/* Figures, videos and equations in posts */
+.prose figure {
+    margin: 2rem 0;
+}
+
+.prose figure.medium {
+    max-width: 34rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Detailed figures run wider than the text on large screens */
+.prose figure.wide {
+    width: min(58rem, 100vw - 2 * clamp(1.25rem, 4vw, 2.5rem));
+    margin-left: 50%;
+    transform: translateX(-50%);
+}
+
+.prose figure img,
+.prose figure video {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.prose figure video {
+    border: 1px solid var(--line);
+}
+
+.prose figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--soft);
+}
+
+.prose math[display="block"] {
+    font-size: 1.2rem;
+    margin: 1.25rem 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.25rem 0;
+}
+
+/* Tables */
+.table-scroll {
+    overflow-x: auto;
+    margin: 2rem 0;
+}
+
+.prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.prose th,
+.prose td {
+    text-align: left;
+    padding: 0.65rem 0.75rem 0.65rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.prose th {
+    font-weight: 650;
+    border-bottom: 2px solid var(--heading);
+}
+
+.references {
+    font-size: 0.9375rem;
+    line-height: 1.5;
 }
 
 /* Code blocks scroll sideways instead of breaking commands */
@@ -360,3 +453,4 @@ footer a {
         width: 100%;
     }
 }
+
