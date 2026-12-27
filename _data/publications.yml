@@ -1,0 +1,36 @@
+# Publications. Add one here and it shows up on the Publications page.
+# The newest year also becomes "Latest publication" on the Home page.
+# Within the same year, the one closest to the top of this file goes first.
+#
+# To add one, copy a whole block (from "- year" down) and change the text.
+# Keep the spaces at the start of each line and the quotation marks.
+# "doi" and "note" are optional.
+# Your own name is made bold automatically.
+
+- year: 2026
+  title: "Probing the Dynamic Behavior of the Androgen Receptor in the Presence of Heptyl and Methyl Parabens"
+  url: "https://scholarworks.utrgv.edu/etd/1911"
+  authors: "Edgardo De Leon"
+  journal: "Master's thesis, The University of Texas Rio Grande Valley"
+  note: "ScholarWorks @ UTRGV"
+
+- year: 2024
+  title: "Synthesis and characterization of NiAl-hydride heterometallics: perturbing electron density within Al–H–Ni subunits"
+  url: "https://pubs.rsc.org/en/content/articlehtml/2024/dt/d4dt01786b"
+  authors: "Aleida G. Gonzalez, Fernando Gonzalez, Edgardo De Leon, Kaitlyn M. Birkhoff, Sam Yruegas, Haoyuan Chen*, and Manar M. Shoshani*"
+  journal: "Dalton Trans."
+  doi: "10.1039/D4DT01786B"
+
+- year: 2024
+  title: "Accessing Reactive Metal Hydrides through Designed Heterometallic Bridges"
+  url: "https://www.thieme-connect.com/products/ejournals/abstract/10.1055/a-2264-9040"
+  authors: "Fernando Gonzalez, Edgardo De Leon, and Manar M. Shoshani*"
+  journal: "Synlett"
+  doi: "10.1055/a-2264-9040"
+
+- year: 2023
+  title: "Amplifying Reactivity of Metal Hydrides: A Heterotrimetallic NiAl<sub>2</sub>(μ<sub>2</sub>-H)<sub>2</sub> Catalyst for the Dearomatization of N-Heterocycles"
+  url: "https://pubs.acs.org/doi/abs/10.1021/acs.organomet.2c00668"
+  authors: "Edgardo De Leon, Fernando Gonzalez, Preetika Bauskar, Sergio Gonzalez-Eymard, David De Los Santos, and Manar M. Shoshani*"
+  journal: "Organometallics"
+  doi: "10.1021/acs.organomet.2c00668"

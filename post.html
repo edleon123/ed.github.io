@@ -1,53 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Posts – Edgardo De Leon</title>
-    <link rel="icon" type="image/png" href="images/favicon.png">
-    <link rel="apple-touch-icon" href="images/favicon.png">
-    <link rel="stylesheet" href="css/style.css?v=5">
-</head>
-<body>
-    <header>
-        <div class="container site-bar">
-            <a class="site-name" href="index.html">Edgardo De Leon</a>
-            <nav aria-label="Main">
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="post.html" class="active" aria-current="page">Posts</a>
-                <a href="publications.html">Publications</a>
-            </nav>
-        </div>
-        <div class="container page-title">
-            <h1>All posts</h1>
-        </div>
-    </header>
-
-    <main class="container">
+---
+layout: default
+title: "Posts"
+heading: "All posts"
+nav: Posts
+---
+{%- comment -%} This list fills itself in from the blog folder, newest first. {%- endcomment -%}
+{%- assign posts = site.pages | where: "layout", "post" -%}
+{%- assign days = posts | group_by_exp: "p", "p.date | date: '%Y-%m-%d'" | sort: "name" | reverse %}
         <ul class="entries">
+            {%- for day in days %}
+            {%- for post in day.items %}
             <li>
-                <span class="entry-date">December 26, 2026</span>
+                <span class="entry-date">{{ post.date | date: "%B %-d, %Y" }}</span>
                 <div>
-                    <a class="entry-title" href="blog/polarizable-force-fields.html">Polarizable Force Fields: An Overview</a>
-                    <p>What fixed-charge force fields miss, and three ways to add polarization to molecular dynamics simulations.</p>
+                    <a class="entry-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+                    <p>{{ post.description }}</p>
                 </div>
             </li>
-            <!-- Add new posts here (copy the block above, newest first) -->
+            {%- endfor %}
+            {%- endfor %}
         </ul>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Edgardo De Leon</p>
-            <ul class="footer-links">
-                <li><a href="https://www.linkedin.com/in/edgardo-de-leon-06b627327/">LinkedIn</a></li>
-                <li><a href="https://github.com/edleon123">GitHub</a></li>
-                <li><a href="https://bsky.app/profile/edlalio.bsky.social">Bluesky</a></li>
-                <li><a href="https://scholar.google.com/citations?user=a40YVzQAAAAJ&amp;hl=en">Google Scholar</a></li>
-            </ul>
-        </div>
-    </footer>
-</body>
-</html>
-

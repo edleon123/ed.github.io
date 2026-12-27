@@ -1,76 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Publications – Edgardo De Leon</title>
-    <link rel="icon" type="image/png" href="images/favicon.png">
-    <link rel="apple-touch-icon" href="images/favicon.png">
-    <link rel="stylesheet" href="css/style.css?v=4">
-</head>
-<body>
-    <header>
-        <div class="container site-bar">
-            <a class="site-name" href="index.html">Edgardo De Leon</a>
-            <nav aria-label="Main">
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="post.html">Posts</a>
-                <a href="publications.html" class="active" aria-current="page">Publications</a>
-            </nav>
-        </div>
-        <div class="container page-title">
-            <h1>Publications</h1>
-        </div>
-    </header>
-
-    <main class="container">
+---
+layout: default
+title: "Publications"
+nav: Publications
+---
+{%- comment -%} This list fills itself in from _data/publications.yml, newest year first. {%- endcomment -%}
+{%- assign years = site.data.publications | group_by: "year" | sort: "name" | reverse %}
         <ul class="entries">
-                <li>
-                    <span class="entry-date">2026</span>
-                    <div>
-                        <a class="entry-title" href="https://scholarworks.utrgv.edu/etd/1911" target="_blank" rel="noopener noreferrer">Probing the Dynamic Behavior of the Androgen Receptor in the Presence of Heptyl and Methyl Parabens</a>
-                        <p><strong>Edgardo De Leon</strong></p>
-                        <p class="journal"><em>Master's thesis, The University of Texas Rio Grande Valley</em>. ScholarWorks @ UTRGV</p>
-                    </div>
-                </li>
-                <li>
-                    <span class="entry-date">2024</span>
-                    <div>
-                        <a class="entry-title" href="https://pubs.rsc.org/en/content/articlehtml/2024/dt/d4dt01786b" target="_blank" rel="noopener noreferrer">Synthesis and characterization of NiAl-hydride heterometallics: perturbing electron density within Al–H–Ni subunits</a>
-                        <p>Aleida G. Gonzalez, Fernando Gonzalez, <strong>Edgardo De Leon</strong>, Kaitlyn M. Birkhoff, Sam Yruegas, Haoyuan Chen*, and Manar M. Shoshani*</p>
-                        <p class="journal"><em>Dalton Trans.</em>, DOI: 10.1039/D4DT01786B</p>
-                    </div>
-                </li>
-                <li>
-                    <span class="entry-date">2024</span>
-                    <div>
-                        <a class="entry-title" href="https://www.thieme-connect.com/products/ejournals/abstract/10.1055/a-2264-9040" target="_blank" rel="noopener noreferrer">Accessing Reactive Metal Hydrides through Designed Heterometallic Bridges</a>
-                        <p>Fernando Gonzalez, <strong>Edgardo De Leon</strong>, and Manar M. Shoshani*</p>
-                        <p class="journal"><em>Synlett</em>, DOI: 10.1055/a-2264-9040</p>
-                    </div>
-                </li>
-                <li>
-                    <span class="entry-date">2023</span>
-                    <div>
-                        <a class="entry-title" href="https://pubs.acs.org/doi/abs/10.1021/acs.organomet.2c00668" target="_blank" rel="noopener noreferrer">Amplifying Reactivity of Metal Hydrides: A Heterotrimetallic NiAl<sub>2</sub>(μ<sub>2</sub>-H)<sub>2</sub> Catalyst for the Dearomatization of N-Heterocycles</a>
-                        <p><strong>Edgardo De Leon</strong>, Fernando Gonzalez, Preetika Bauskar, Sergio Gonzalez-Eymard, David De Los Santos, and Manar M. Shoshani*</p>
-                        <p class="journal"><em>Organometallics</em>, DOI: 10.1021/acs.organomet.2c00668</p>
-                    </div>
-                </li>
+            {%- for year in years %}
+            {%- for pub in year.items %}
+            <li>
+                <span class="entry-date">{{ pub.year }}</span>
+                <div>
+                    <a class="entry-title" href="{{ pub.url }}" target="_blank" rel="noopener noreferrer">{{ pub.title }}</a>
+                    <p>{{ pub.authors | replace: site.author, "<strong>Edgardo De Leon</strong>" }}</p>
+                    <p class="journal"><em>{{ pub.journal }}</em>{% if pub.doi %}, DOI: {{ pub.doi }}{% endif %}{% if pub.note %}. {{ pub.note }}{% endif %}</p>
+                </div>
+            </li>
+            {%- endfor %}
+            {%- endfor %}
         </ul>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Edgardo De Leon</p>
-            <ul class="footer-links">
-                <li><a href="https://www.linkedin.com/in/edgardo-de-leon-06b627327/">LinkedIn</a></li>
-                <li><a href="https://github.com/edleon123">GitHub</a></li>
-                <li><a href="https://bsky.app/profile/edlalio.bsky.social">Bluesky</a></li>
-                <li><a href="https://scholar.google.com/citations?user=a40YVzQAAAAJ&amp;hl=en">Google Scholar</a></li>
-            </ul>
-        </div>
-    </footer>
-</body>
-</html>

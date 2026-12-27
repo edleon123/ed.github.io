@@ -1,0 +1,16 @@
+# Site settings. GitHub Pages reads this file each time it builds the site.
+title: "Edgardo De Leon – Comp Chem Blog"
+author: "Edgardo De Leon"
+url: "https://edleon123.github.io"
+baseurl: "/ed.github.io"    # must match the name of the repo
+
+exclude:
+  - README.md
+
+# Every file in the blog folder is a post
+defaults:
+  - scope:
+      path: "blog"
+    values:
+      layout: "post"
+      nav: "Posts"

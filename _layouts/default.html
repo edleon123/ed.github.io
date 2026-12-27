@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.title }} – {{ site.author }}{% endif %}</title>
+    {%- if page.description %}
+    <meta name="description" content="{{ page.description | strip_html | escape }}">
+    {%- endif %}
+    <link rel="icon" type="image/png" href="{{ '/images/favicon.png' | relative_url }}">
+    <link rel="apple-touch-icon" href="{{ '/images/favicon.png' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    {%- if page.math %}
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    {%- endif %}
+</head>
+<body>
+    <header{% if page.url == "/" %} class="home"{% endif %}>
+        <div class="container site-bar">
+            {%- if page.url == "/" %}
+            <p class="site-name">Comp Chem Blog</p>
+            {%- else %}
+            <a class="site-name" href="{{ '/index.html' | relative_url }}">{{ site.author }}</a>
+            {%- endif %}
+            <nav aria-label="Main">
+                <a href="{{ '/index.html' | relative_url }}"{% if page.nav == "Home" %} class="active" aria-current="page"{% endif %}>Home</a>
+                <a href="{{ '/about.html' | relative_url }}"{% if page.nav == "About" %} class="active" aria-current="page"{% endif %}>About</a>
+                <a href="{{ '/post.html' | relative_url }}"{% if page.nav == "Posts" %} class="active" aria-current="page"{% endif %}>Posts</a>
+                <a href="{{ '/publications.html' | relative_url }}"{% if page.nav == "Publications" %} class="active" aria-current="page"{% endif %}>Publications</a>
+            </nav>
+        </div>
+        {%- if page.url == "/" %}
+        <div class="container hero">
+            <div class="hero-text">
+                <h1>{{ site.author }}</h1>
+                <p class="role">{{ page.role }}</p>
+                <p>{{ page.intro }}</p>
+            </div>
+            <figure class="hero-figure">
+                <img src="{{ page.figure | relative_url }}" width="1191" height="966" alt="{{ page.figure_caption | escape }}">
+                <figcaption>{{ page.figure_caption }}</figcaption>
+            </figure>
+        </div>
+        {%- else %}
+        <div class="container page-title">
+            <h1>{{ page.heading | default: page.title }}</h1>
+            {%- if page.date %}
+            <p class="page-meta">{{ page.date | date: "%B %-d, %Y" }}{% if page.tags %}. Tags: {{ page.tags | join: ", " }}{% endif %}</p>
+            {%- endif %}
+        </div>
+        {%- endif %}
+    </header>
+
+    <main class="container">
+{{ content }}
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; {{ site.time | date: "%Y" }} {{ site.author }}</p>
+            <ul class="footer-links">
+                <li><a href="https://www.linkedin.com/in/edgardo-de-leon-06b627327/">LinkedIn</a></li>
+                <li><a href="https://github.com/edleon123">GitHub</a></li>
+                <li><a href="https://bsky.app/profile/edlalio.bsky.social">Bluesky</a></li>
+                <li><a href="https://scholar.google.com/citations?user=a40YVzQAAAAJ&amp;hl=en">Google Scholar</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>

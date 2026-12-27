@@ -1,92 +1,54 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edgardo De Leon – Comp Chem Blog</title>
-    <link rel="icon" type="image/png" href="images/favicon.png">
-    <link rel="apple-touch-icon" href="images/favicon.png">
-    <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/style.css?v=5">
-</head>
-<body>
-    <header class="home">
-        <div class="container site-bar">
-            <p class="site-name">Comp Chem Blog</p>
-            <nav aria-label="Main">
-                <a href="index.html" class="active" aria-current="page">Home</a>
-                <a href="about.html">About</a>
-                <a href="post.html">Posts</a>
-                <a href="publications.html">Publications</a>
-            </nav>
-        </div>
-
-        <div class="container hero">
-            <div class="hero-text">
-                <h1>Edgardo De Leon</h1>
-                <p class="role">PhD student in computational chemistry</p>
-                <p>
-                    I'm a student using computational chemistry to study biological systems.
-                    This blog shares notes, methods, and research updates.
-                </p>
-            </div>
-            <figure class="hero-figure">
-                <img src="images/cytoplasm.webp" width="1191" height="966" alt="Cytoplasm all-atom model">
-                <figcaption>Cytoplasm all-atom model</figcaption>
-            </figure>
-        </div>
-    </header>
-
-    <main class="container">
+---
+layout: default
+nav: Home
+role: "PhD student in computational chemistry"
+intro: "I'm a student using computational chemistry to study biological systems. This blog shares notes, methods, and research updates."
+figure: "/images/cytoplasm.webp"
+figure_caption: "Cytoplasm all-atom model"
+---
+{%- comment -%}
+  Both lists below fill themselves in.
+  The three newest posts come from the blog folder. Publications come from _data/publications.yml.
+{%- endcomment -%}
+{%- assign posts = site.pages | where: "layout", "post" -%}
+{%- assign days = posts | group_by_exp: "p", "p.date | date: '%Y-%m-%d'" | sort: "name" | reverse -%}
+{%- assign shown = 0 -%}
+{%- assign years = site.data.publications | group_by: "year" | sort: "name" | reverse -%}
+{%- assign pub = years.first.items.first %}
         <section>
             <h2>Recent posts</h2>
             <ul class="entries">
+                {%- for day in days %}
+                {%- for post in day.items %}
+                {%- if shown < 3 %}
                 <li>
-                    <span class="entry-date">December 26, 2026</span>
+                    <span class="entry-date">{{ post.date | date: "%B %-d, %Y" }}</span>
                     <div>
-                        <a class="entry-title" href="blog/polarizable-force-fields.html">Polarizable Force Fields: An Overview</a>
-                        <p>What fixed-charge force fields miss, and three ways to add polarization to molecular dynamics simulations.</p>
+                        <a class="entry-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+                        <p>{{ post.description }}</p>
                     </div>
                 </li>
-                <!-- Add more posts manually (newest first):
-                <li>
-                    <span class="entry-date">Date</span>
-                    <div>
-                        <a class="entry-title" href="blog/post2.html">Post title</a>
-                        <p>Short description...</p>
-                    </div>
-                </li>
-                -->
+                {%- assign shown = shown | plus: 1 %}
+                {%- endif %}
+                {%- endfor %}
+                {%- endfor %}
             </ul>
+            {%- if posts.size > 3 %}
+            <p class="more"><a href="post.html">See all posts</a></p>
+            {%- endif %}
         </section>
 
         <section>
             <h2>Latest publication</h2>
             <ul class="entries">
                 <li>
-                    <span class="entry-date">2026</span>
+                    <span class="entry-date">{{ pub.year }}</span>
                     <div>
-                        <a class="entry-title" href="https://scholarworks.utrgv.edu/etd/1911" target="_blank" rel="noopener noreferrer">Probing the Dynamic Behavior of the Androgen Receptor in the Presence of Heptyl and Methyl Parabens</a>
-                        <p><strong>Edgardo De Leon</strong></p>
-                        <p class="journal"><em>Master's thesis, The University of Texas Rio Grande Valley</em>. ScholarWorks @ UTRGV</p>
+                        <a class="entry-title" href="{{ pub.url }}" target="_blank" rel="noopener noreferrer">{{ pub.title }}</a>
+                        <p>{{ pub.authors | replace: site.author, "<strong>Edgardo De Leon</strong>" }}</p>
+                        <p class="journal"><em>{{ pub.journal }}</em>{% if pub.doi %}, DOI: {{ pub.doi }}{% endif %}{% if pub.note %}. {{ pub.note }}{% endif %}</p>
                     </div>
                 </li>
             </ul>
             <p class="more"><a href="publications.html">See all publications</a></p>
         </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Edgardo De Leon</p>
-            <ul class="footer-links">
-                <li><a href="https://www.linkedin.com/in/edgardo-de-leon-06b627327/">LinkedIn</a></li>
-                <li><a href="https://github.com/edleon123">GitHub</a></li>
-                <li><a href="https://bsky.app/profile/edlalio.bsky.social">Bluesky</a></li>
-                <li><a href="https://scholar.google.com/citations?user=a40YVzQAAAAJ&amp;hl=en">Google Scholar</a></li>
-            </ul>
-        </div>
-    </footer>
-</body>
-</html>
-
